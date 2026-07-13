@@ -73,7 +73,9 @@ Vite is set up for sass & js compilation. Serve the site via XAMPP with a vhost 
 
 ## Deploy
 
-`./tools/deploy.sh` — pushes to GitHub then pulls on the server.
+`./tools/deploy.sh` — pushes to GitHub, pulls tracked files on the server, then rsyncs the locally-built code the server can't build itself (`kirby/`, `vendor/`, and the three submodule plugins — the server has no composer). Build locally first (`composer install`, `git submodule update --init`).
+
+Panel content edits on the server flow back separately via the kirby-git-content plugin (server → GitHub → `git pull` locally).
 
 Requires `.deploy.config` at the project root (gitignored):
 
