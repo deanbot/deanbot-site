@@ -23,7 +23,8 @@ Vite is set up for sass & js compilation. Serve the site via XAMPP with a vhost 
 #### Kirby CMS and Plugins
 
 - install: `composer install`
-- update kirby to latest: `./tools/update.sh`
+- update kirby: `composer update getkirby/cms --with-dependencies` (kirby/ is composer-managed)
+- update submodule plugins (feed / seo / git-content): `git submodule update --remote`
 
 #### Web Server
 
